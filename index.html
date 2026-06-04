@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Самопрезентация — Большой Математический Эксперимент</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #5b6770;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+@media (min-aspect-ratio: 16/9) {
+  body { padding: 0 calc(50vw - 480px); }
+}
+.slide {
+  width: 960px;
+  height: 540px;
+  background: #fff url('Фон.png') no-repeat center center / cover;
+  position: relative;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+/* Header bar */
+.header-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 69px;
+  background: #1a3b5c;
+  z-index: 2;
+}
+.header-logo {
+  position: absolute;
+  top: 16px; left: 36px;
+  width: 38px; height: 37px;
+  z-index: 3;
+}
+.header-logo img { width:100%; height:100%; object-fit:contain; }
+.header-text {
+  position: absolute;
+  top: 23px; left: 89px;
+  font-size: 22px;
+  color: #fff;
+  font-weight: 400;
+  z-index: 3;
+  letter-spacing: 0.5px;
+}
+
+/* Slide content wrapper */
+.content {
+  position: absolute;
+  top: 69px; left: 0; right: 0; bottom: 0;
+  padding: 24px 64px 40px;
+  z-index: 1;
+}
+
+/* Logo top-right on title page */
+.title-logo {
+  position: absolute;
+  top: 110px; left: 50%;
+  transform: translateX(-50%);
+  width: 88px; height: 85px;
+  z-index: 2;
+}
+.title-logo img { width:100%; height:100%; object-fit:contain; }
+
+/* ===== PAGE 1: Title ===== */
+.title-main {
+  position: absolute;
+  top: 218px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.title-main span { display: block; }
+.title-main .line2 { font-size: 48px; }
+.title-main .line3 { font-size: 48px; }
+.title-sub {
+  position: absolute;
+  right: 32px; bottom: 22px;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ===== Section Title (on pages 2-7) ===== */
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* ===== PAGE 2 columns ===== */
+.edu-label {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 8px;
+}
+.edu-text {
+  font-size: 20px;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.edu-sub {
+  font-size: 20px;
+  color: #fff;
+  line-height: 1.3;
+  padding-left: 30px;
+  margin-bottom: 4px;
+}
+.name-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+/* ===== List items (pages 3-5) ===== */
+.list-item {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+.list-num {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  color: #fff;
+  min-width: 36px;
+  text-align: right;
+}
+.list-num-sm {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  color: #fff;
+  min-width: 34px;
+  text-align: right;
+}
+.list-text {
+  font-size: 24px;
+  color: #fff;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.list-text-sm {
+  font-size: 24px;
+  color: #fff;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ===== ACHIEVEMENT ITEMS with buttons ===== */
+.achievement-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+  gap: 10px;
+}
+.achievement-row .list-num-sm {
+  flex-shrink: 0;
+}
+.achievement-row .list-text-sm {
+  flex: 1;
+}
+.file-hint {
+  opacity: 0.5;
+  font-size: 0.85em;
+  margin-left: 4px;
+}
+.achievement-row[style*="cursor:pointer"]:hover .file-hint {
+  opacity: 1;
+}
+.achievement-btn {
+  flex-shrink: 0;
+  background: #2980b9;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  transition: background 0.15s;
+}
+.achievement-btn:hover { background: #1a5276; }
+
+/* ===== Large title (pages 6-7) ===== */
+.page-title-big {
+  font-size: 33px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-top: 40px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* ===== Thank you page ===== */
+.thanks-text {
+  font-size: 60px;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+  position: absolute;
+  top: 49%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.thanks-sub {
+  font-size: 24px;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 4px;
+  position: absolute;
+  top: 69%; left: 50%;
+  transform: translateX(-50%);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.thanks-img {
+  position: absolute;
+  left: 50%; top: 110px;
+  transform: translateX(-50%);
+  width: 88px; height: 85px;
+  border-radius: 6px;
+  display:flex;align-items:center;justify-content:center;
+}
+.thanks-img img { max-width:80%;max-height:80%;object-fit:contain; }
+
+/* Fullscreen button */
+.fs-toggle {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 999;
+  background: rgba(26,59,92,0.8);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  transition: background 0.15s;
+}
+.fs-toggle:hover { background: rgba(26,59,92,1); }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 1: Титульный -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div class="title-logo"><img src="Алабуга.png" alt="Алабуга"></div>
+  <div class="title-main">
+    <span>Результаты работы в</span>
+    <span class="line2">Большом математическом</span>
+    <span class="line3">эксперименте</span>
+  </div>
+  <div class="title-sub">Подготовила: старший специалист САОК Хасаншина З.И.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 2: Общие сведения -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div style="position:absolute;top:69px;left:0;right:0;bottom:0;display:flex;padding:32px 56px 32px 38px;gap:30px;">
+    <div style="flex:0 0 337px;height:423px;align-self:flex-start;">
+      <img src="Фото (2).JPG" style="width:100%;height:100%;object-fit:cover;border-radius:4px;" alt="Фото">
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div class="section-title" style="margin-top:0;">Общие сведения:</div>
+      <div class="name-text">Хасаншина Зарина Илхамовна</div>
+      <div class="edu-label" style="margin-top:6px;">Образование:</div>
+      <div class="edu-text">Казанский Федеральный Университет</div>
+      <div style="margin-top:6px;">
+        <div><span class="edu-label">Бакалавриат:</span> <span class="edu-text">Педагогическое образование с двумя профилями подготовки (математика и информатика) в билингвальной образовательной среде</span></div>
+        <div style="margin-top:4px;">
+          <span class="edu-label">Магистратура:</span>
+          <span class="edu-text">Цифровые образовательные практики и технологии (с применением электронного обучения и дистанционных образовательных технологий)</span>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="edu-label" style="margin-top:0;">САОК</div>
+        <div class="edu-text">Большой Математический Эксперимент</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 3: Ключевые обязанности -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div class="content">
+    <div class="section-title">Ключевые обязанности:</div>
+    <div style="margin-top:16px;">
+      <div class="list-item"><span class="list-num">1.</span><span class="list-text">Проведение учебных занятий в соответствии с учебным планом и программой;</span></div>
+      <div class="list-item"><span class="list-num">2.</span><span class="list-text">Организация и проведение итогового контроля знаний (тестирование);</span></div>
+      <div class="list-item"><span class="list-num">3.</span><span class="list-text">Обеспечение перехода студентов между уровнями;</span></div>
+      <div class="list-item"><span class="list-num">4.</span><span class="list-text">Подготовка учебных материалов и пособий.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 4: Ежедневные задачи -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div class="content">
+    <div class="section-title">Ежедневные задачи:</div>
+    <div style="margin-top:16px;">
+      <div class="list-item"><span class="list-num">1.</span><span class="list-text">Методическая работа (создание презентаций для обеспечения качественного обучения);</span></div>
+      <div class="list-item"><span class="list-num">2.</span><span class="list-text">Проведение пар (БМЭ и для проекта А-Старт);</span></div>
+      <div class="list-item"><span class="list-num">3.</span><span class="list-text">Проверка тестов студентов;</span></div>
+      <div class="list-item"><span class="list-num">4.</span><span class="list-text">Ведение отчётной документации (заполнение ведомостей);</span></div>
+      <div class="list-item"><span class="list-num">5.</span><span class="list-text">Планирование занятий, учитывая уровень знаний каждого студента</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 5: Успехи (часть 1) -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div style="position:absolute;top:69px;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:14px 60px 24px;">
+    <div style="font-size:34px;font-weight:700;color:#fff;margin-bottom:10px;text-shadow:0 1px 4px rgba(0,0,0,0.4);">Успехи за период работы в проекте «БМЭ»:</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;font-size:24px;">
+
+      <div class="achievement-row" onclick="window.open('Пары.pdf')" style="cursor:pointer;">
+        <span class="list-num-sm">1.</span>
+        <span class="list-text-sm"><strong>Проведено 452 пары</strong> за период 01.02.2025 – 04.06.2026 <span class="file-hint">→</span></span>
+      </div>
+
+      <div class="achievement-row" onclick="window.open('Тесты.pdf')" style="cursor:pointer;">
+        <span class="list-num-sm">2.</span>
+        <span class="list-text-sm"><strong>Проверено 1606 тестов</strong> за период 31.10.2025 – 04.06.2026 <span class="file-hint">→</span></span>
+      </div>
+
+      <div class="achievement-row" onclick="window.open('5.3.1.pdf')" style="cursor:pointer;">
+        <span class="list-num-sm">3.</span>
+        <span class="list-text-sm"><strong>Разработан план – конспект уровня 5.3.1</strong> <span class="file-hint">→</span></span>
+      </div>
+
+      <div class="achievement-row" onclick="window.open('4.4.2 Хасаншина.pdf')" style="cursor:pointer;">
+        <span class="list-num-sm">4.</span>
+        <span class="list-text-sm"><strong>Разработаны презентации</strong> <span class="file-hint">→</span></span>
+      </div>
+
+      <div class="achievement-row">
+        <span class="list-num-sm">5.</span>
+        <span class="list-text-sm"><strong>Создан цифровой архив студентов</strong></span>
+        <button class="achievement-btn" onclick="window.open('2_Иргебаев_Адиль_Добурканович__3.3_№1_04_10_2024.pdf')">Пример 1</button>
+        <button class="achievement-btn" onclick="window.open('2_Иванников_Никита_Алексеевич__5.2_№1_18_12_2024 (1).pdf')">Пример 2</button>
+      </div>
+
+      <div class="achievement-row" onclick="window.open('Анализ ошибок 4 уровень (1).pdf')" style="cursor:pointer;">
+        <span class="list-num-sm">6.</span>
+        <span class="list-text-sm"><strong>Проведен глубокий анализ частых ошибок</strong> в контрольных работах студентов уровня 4 <span class="file-hint">→</span></span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 6: Успехи (часть 2) -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div style="position:absolute;top:69px;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:12px 56px 12px;">
+    <div style="font-size:28px;font-weight:700;color:#fff;margin-bottom:0;text-shadow:0 1px 4px rgba(0,0,0,0.4);">Успехи за период работы в проекте «БМЭ»:</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;font-size:20px;">
+
+      <div class="achievement-row">
+        <span class="list-num-sm" style="font-size:20px;">7.</span>
+        <span class="list-text-sm" style="font-size:20px;"><strong>Предложены альтернативные КИМы</strong> для исключения типичных ошибок</span>
+        <button class="achievement-btn" onclick="window.open('КИМ 4.1.pdf')">4.1</button>
+        <button class="achievement-btn" onclick="window.open('КИМ 4.2.pdf')">4.2</button>
+        <button class="achievement-btn" onclick="window.open('КИМ 4.3.pdf')">4.3</button>
+      </div>
+
+      <div class="achievement-row" onclick="window.open('Фурса_Денис_Евгеньевич_Экономика_3 (2).pdf')" style="cursor:pointer;">
+        <span class="list-num-sm" style="font-size:20px;">8.</span>
+        <span class="list-text-sm" style="font-size:20px;"><strong>Проведена аналитика образовательных траекторий</strong> студентов, мониторинг уровня знаний и подготовка презентационной отчетности для руководства <span class="file-hint">→</span></span>
+      </div>
+
+      <div class="achievement-row" onclick="window.open('Интеллектуальные карты.jpg')" style="cursor:pointer;">
+        <span class="list-num-sm" style="font-size:20px;">9.</span>
+        <span class="list-text-sm" style="font-size:20px;"><strong>Разработаны Интеллектуальные карты</strong> для проведения онлайн пар в сентябре <span class="file-hint">→</span></span>
+      </div>
+
+      <div class="achievement-row">
+        <span class="list-num-sm" style="font-size:20px;">10.</span>
+        <span class="list-text-sm" style="font-size:20px;"><strong>Разработана и апробирована игра «UNO – Математика»</strong></span>
+        <button class="achievement-btn" onclick="window.open('Правила игры — Математическое UNO.pdf')">Правила</button>
+        <button class="achievement-btn" onclick="window.open('Карты здесь.pdf')">Карты</button>
+        <button class="achievement-btn" onclick="window.open('Фото Уно.pdf')">Фото</button>
+      </div>
+
+      <div class="achievement-row" onclick="window.open('Астарт.jpg')" style="cursor:pointer;">
+        <span class="list-num-sm" style="font-size:20px;">11.</span>
+        <span class="list-text-sm" style="font-size:20px;"><strong>Проведено 18 пар для иностранных студентов</strong> в проекте «А-Старт» <span class="file-hint">→</span></span>
+      </div>
+
+      <div class="achievement-row">
+        <span class="list-num-sm" style="font-size:20px;">12.</span>
+        <span class="list-text-sm" style="font-size:20px;"><strong>Организация и проведение математической игры-стратегии</strong> для абитуриентов на форумах</span>
+        <button class="achievement-btn" onclick="window.open('Выбирай.pdf')" style="font-size:13px;padding:4px 10px;">Математическая игра «Отель «Пальма»</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 7: Планы на будущее -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div style="position:absolute;top:69px;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:20px 56px 24px;">
+    <div style="font-size:30px;font-weight:700;color:#fff;margin-bottom:6px;text-shadow:0 1px 4px rgba(0,0,0,0.4);">Планы на будущее:</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;">
+      <div class="list-item" style="margin-bottom:0;"><span class="list-num" style="font-size:20px;min-width:28px;">1.</span><span class="list-text" style="font-size:20px;">Продолжить работу в БМЭ с фокусом на повышение качества образовательного процесса;</span></div>
+      <div class="list-item" style="margin-bottom:0;"><span class="list-num" style="font-size:20px;min-width:28px;">2.</span><span class="list-text" style="font-size:20px;">Развивать методическую базу: совершенствовать учебные материалы, разрабатывать новые форматы контроля знаний и интеллектуальные карты;</span></div>
+      <div class="list-item" style="margin-bottom:0;"><span class="list-num" style="font-size:20px;min-width:28px;">3.</span><span class="list-text" style="font-size:20px;">Разработать 5 новых интеллектуальных карт для сложных тем до конца 2026 года и измерить динамику успеваемости студентов до и после их внедрения;</span></div>
+      <div class="list-item" style="margin-bottom:0;"><span class="list-num" style="font-size:20px;min-width:28px;">4.</span><span class="list-text" style="font-size:20px;">Вести дополнительные пары по дисциплинам, не входящим в программу БМЭ, для расширения учебной линейки;</span></div>
+      <div class="list-item" style="margin-bottom:0;"><span class="list-num" style="font-size:20px;min-width:28px;">5.</span><span class="list-text" style="font-size:20px;">Создать базу видеоразборов типовых ошибок (минимум 8 видео) к сентябрю 2026 для снижения повторных ошибок на 15%;</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- СЛАЙД 8: Спасибо -->
+<div class="slide">
+  <div class="header-bar"></div>
+  <div class="header-logo"><img src="Алабуга.png" style="width:100%;height:100%;object-fit:contain;" alt="Алабуга"></div>
+  <div class="header-text">Большой Математический Эксперимент</div>
+  <div class="thanks-img"><img src="Алабуга.png" alt="Алабуга"></div>
+  <div class="thanks-text">Спасибо за<br>внимание!</div>
+  <div class="thanks-sub">Большой Математический Эксперимент</div>
+</div>
+
+<button class="fs-toggle" onclick="toggleFullscreen()">⛶ На весь экран</button>
+
+<script src="script.js"></script>
+</body>
+</html>
